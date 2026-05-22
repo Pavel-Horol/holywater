@@ -1,0 +1,146 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Author {
+  bio: String
+
+  """
+  Up to 10 most recent books by this author. For paginated access to an author's full catalog, use the top-level `search` query with filters.
+  """
+  books: [Book!]!
+  createdAt: DateTime!
+  deletedAt: DateTime
+  id: ID!
+  name: String!
+  updatedAt: DateTime!
+}
+
+type AuthorPage {
+  hasNextPage: Boolean!
+  items: [Author!]!
+  total: Int!
+}
+
+type Book {
+  author: Author!
+  createdAt: DateTime!
+  deletedAt: DateTime
+  description: String
+  genre: Genre!
+  id: ID!
+  publicationYear: Int!
+  title: String!
+  updatedAt: DateTime!
+}
+
+type BookPage {
+  hasNextPage: Boolean!
+  items: [Book!]!
+  total: Int!
+}
+
+input CreateUserInput {
+  email: String!
+  firstName: String!
+  lastName: String!
+  password: String!
+  role: Role! = WRITER
+  status: Boolean! = false
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Genre {
+  createdAt: DateTime!
+  deletedAt: DateTime
+  id: ID!
+  name: String!
+  updatedAt: DateTime!
+}
+
+type Mutation {
+  createUser(createUserInput: CreateUserInput!): User!
+  login(email: String!, password: String!): String!
+  logout: Boolean!
+  refresh: String!
+  register(input: CreateUserInput!): String!
+  removeUser(id: String!): User!
+  updateUser(updateUserInput: UpdateUserInput!): User!
+}
+
+input PaginationInput {
+  page: Int! = 1
+  pageSize: Int! = 20
+}
+
+type Query {
+  """Search books and authors with optional filters and pagination"""
+  search(input: SearchInput = {}): SearchResult!
+  userById(id: String!): User!
+  users: [User!]!
+}
+
+"""Users roles"""
+enum Role {
+  MODERATOR
+  WRITER
+}
+
+input SearchFiltersInput {
+  genre: String
+  publicationYearFrom: Int
+  publicationYearTo: Int
+}
+
+input SearchInput {
+  authorsPagination: PaginationInput
+  booksPagination: PaginationInput
+  filters: SearchFiltersInput
+  query: String
+}
+
+type SearchMeta {
+  """
+  Non-fatal conditions about the request (e.g. the query was too short to execute and was treated as empty).
+  """
+  warnings: [SearchWarningCode!]!
+}
+
+type SearchResult {
+  authors: AuthorPage!
+  books: BookPage!
+  meta: SearchMeta!
+}
+
+"""Non-fatal conditions surfaced from a search request."""
+enum SearchWarningCode {
+  QUERY_TOO_SHORT
+}
+
+input UpdateUserInput {
+  email: String
+  firstName: String
+  id: String!
+  lastName: String
+  newEmail: String
+  newPassword: String
+  password: String
+  role: Role = WRITER
+  status: Boolean!
+}
+
+type User {
+  createdAt: DateTime!
+  deletedAt: DateTime
+  email: String!
+  firstName: String!
+  id: ID!
+  lastName: String!
+  role: Role!
+  status: Boolean!
+  updatedAt: DateTime!
+}

@@ -1,0 +1,16 @@
+FROM node:18-alpine
+
+RUN apk add --no-cache python3 make g++
+
+WORKDIR /usr/src/app
+
+COPY package.json package-lock.json tsconfig.json ./
+
+RUN npm ci --legacy-peer-deps && \
+    npm rebuild bcrypt --build-from-source
+
+RUN apk del python3 make g++
+
+EXPOSE 8000
+
+CMD ["npm", "run", "start:dev"]
